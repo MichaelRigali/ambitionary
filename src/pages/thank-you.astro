@@ -1,0 +1,59 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+    title="You're on the list! - Ambitionary"
+    description="Thanks for joining the Ambitionary waitlist. You're one step closer to finding your fitness accountability partner."
+>
+    <section class="py-16 sm:py-24 text-center max-w-2xl mx-auto">
+        <div class="animate-fade-up">
+            <div class="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8" style="background: var(--color-accent-blue); box-shadow: 0 8px 30px rgba(6, 178, 249, 0.35);">
+                <span class="text-4xl" style="color: #ffffff;">&#10003;</span>
+            </div>
+        </div>
+
+        <h1 class="animate-fade-up-delay-1 mb-6">You're on the <span class="text-accent-blue">List</span>!</h1>
+
+        <p class="animate-fade-up-delay-2 text-xl mb-10" style="color: var(--color-text-muted);">
+            Thanks for joining the Ambitionary waitlist. You've just taken the first step toward building lasting fitness habits—with a real partner by your side.
+        </p>
+
+        <div class="animate-fade-up-delay-3 card mb-10 text-left">
+            <h2 class="text-xl font-semibold mb-6" style="color: var(--color-text-primary);">What happens next?</h2>
+            <ul class="space-y-5">
+                <li class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold" style="background: rgba(6, 178, 249, 0.15); color: var(--color-accent-blue);">1</div>
+                    <div>
+                        <p class="font-medium" style="color: var(--color-text-primary);">Check your inbox</p>
+                        <p class="text-sm" style="color: var(--color-text-muted);">We'll send you a confirmation email shortly.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold" style="background: rgba(6, 178, 249, 0.15); color: var(--color-accent-blue);">2</div>
+                    <div>
+                        <p class="font-medium" style="color: var(--color-text-primary);">Early access incoming</p>
+                        <p class="text-sm" style="color: var(--color-text-muted);">You'll be among the first to know when we launch.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold" style="background: rgba(249, 75, 74, 0.15); color: var(--color-accent-red);">3</div>
+                    <div>
+                        <p class="font-medium" style="color: var(--color-text-primary);">Think about your partner</p>
+                        <p class="text-sm" style="color: var(--color-text-muted);">Who would you invite to be your accountability buddy? A friend, family member, or coworker who shares your goals?</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <p class="mb-10 text-sm" style="color: var(--color-text-muted);">
+            In the meantime, start thinking about what "getting fit" means to you—no pressure, no extremes, just your own version of progress.
+        </p>
+
+        <a href="/" class="btn btn-lg">
+            Back to Home
+        </a>
+    </section>
+</Layout>

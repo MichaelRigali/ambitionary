@@ -1,19 +1,351 @@
 ---
+export const prerender = true;
+
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+const barrierOptions = [
+    "Motivation",
+    "Time",
+    "Don't know what to do",
+    "Intimidated",
+    "Inconsistent sleep/energy"
+];
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const features = [
+    {
+        icon: "👥",
+        title: "Invite Your Partner",
+        description: "Bring a friend, family member, or anyone who shares your goals.",
+        colorClass: "icon-box"
+    },
+    {
+        icon: "🎯",
+        title: "Shared Weekly Goals",
+        description: "Set goals together. Both need to hit it for it to count—real accountability.",
+        colorClass: "icon-box-blue"
+    },
+    {
+        icon: "📋",
+        title: "Goal Templates + Custom",
+        description: "Pick from proven templates or create goals that fit your life.",
+        colorClass: "icon-box"
+    },
+    {
+        icon: "📊",
+        title: "Joint Dashboard",
+        description: "Progress bars, streaks, and milestones you celebrate together.",
+        colorClass: "icon-box-red"
+    },
+    {
+        icon: "🔔",
+        title: "Daily Check-ins",
+        description: "Nudges to stay on track, plus weekly summaries of joint progress.",
+        colorClass: "icon-box-blue"
+    },
+    {
+        icon: "💬",
+        title: "Partner Encouragement",
+        description: "Quick reactions and prompts to keep each other motivated.",
+        colorClass: "icon-box"
+    }
+];
+
+const faqs = [
+    {
+        question: "What makes Ambitionary different?",
+        answer: "No social feed. No followers. No comparing yourself to strangers. Just you and one partner, focused on shared goals—a private accountability app without the noise."
+    },
+    {
+        question: "Do I need gym experience?",
+        answer: "Not at all. Ambitionary is built for beginners. Walking more, home workouts, or moving consistently—we meet you where you are."
+    },
+    {
+        question: "How is this different from Strava or fitness apps?",
+        answer: "Those apps revolve around feeds, leaderboards, and public profiles. Ambitionary is intentionally private—just you and your partner. No pressure to perform for an audience."
+    },
+    {
+        question: "What if I don't have a partner to invite?",
+        answer: "Matchmaking is coming soon. For now, invite someone you trust and build accountability together."
+    },
+    {
+        question: "Is it free to join the waitlist?",
+        answer: "Yes. Free to join. Early supporters get priority access and perks at launch."
+    },
+    {
+        question: "When will Ambitionary launch?",
+        answer: "We're building the MVP now. Join the waitlist to be first in line."
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout
+    title="Ambitionary - Fitness Accountability for Beginners"
+    description="Stop going it alone. Ambitionary pairs you with an accountability partner for real fitness results. Not a feed. Not followers. Just you and your partner, hitting goals together."
+>
+    <!-- Hero Section -->
+    <section class="relative py-12 sm:py-16 lg:py-20 overflow-hidden">
+        <!-- Ambient glow backgrounds - Blue/Red -->
+        <div class="hero-glow hero-glow-blue animate-blob" style="top: -200px; right: -150px;" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-red animate-blob" style="bottom: -100px; left: -150px;" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+            <!-- Left column: Copy + Form -->
+            <div class="text-center lg:text-left">
+                <div class="animate-fade-up">
+                    <span class="badge mb-6">Invitation-Only Beta Coming Soon</span>
+                </div>
+
+                <h1 class="animate-fade-up-delay-1 mb-6">
+                    <span class="text-accent-blue">Stop Failing Alone.</span><br />
+                    <span class="text-accent-red">Achieve Goals Together.</span>
+                </h1>
+
+                <div class="animate-fade-up-delay-2 mb-8">
+                    <p class="text-lg sm:text-xl leading-relaxed mb-4" style="color: var(--color-text-muted);">
+                        Life gets in the way. Motivation fades. Going solo makes it harder.
+                    </p>
+                    <p class="text-base sm:text-lg font-medium px-4 py-3 rounded-xl" style="background: linear-gradient(135deg, rgba(6, 178, 249, 0.08), rgba(249, 75, 74, 0.08)); border-left: 3px solid var(--color-accent-blue); color: var(--color-text-secondary);">
+                        Research shows the strongest and most effective driver of lasting fitness change is training-partner accountability.
+                    </p>
+                </div>
+
+                <div class="animate-fade-up-delay-3">
+                    <form
+                        name="ambitionary_waitlist"
+                        method="POST"
+                        data-netlify="true"
+                        action="/thank-you"
+                        class="card max-w-md mx-auto lg:mx-0"
+                    >
+                        <input type="hidden" name="form-name" value="ambitionary_waitlist" />
+                        <input type="hidden" name="bot-field" />
+
+                        <h3 class="text-base font-semibold mb-4" style="color: var(--color-text-primary);">
+                            Join the Waitlist
+                        </h3>
+
+                        <div class="mb-4">
+                            <label for="email" class="sr-only">Email address</label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                required
+                                placeholder="Enter your email"
+                                class="form-input"
+                            />
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="biggestBarrier" class="sr-only">What's your biggest barrier?</label>
+                            <select name="biggestBarrier" id="biggestBarrier" class="form-select">
+                                <option value="">What's your biggest barrier? (optional)</option>
+                                {barrierOptions.map(option => (
+                                    <option value={option}>{option}</option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-full">
+                            Get Early Access
+                        </button>
+
+                        <p class="text-sm mt-4" style="color: var(--color-text-muted);">
+                            No spam. Unsubscribe anytime.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right column: Demo Screenshot -->
+            <div class="animate-fade-up-delay-4 flex justify-center lg:justify-end">
+                <a
+                    href="/images/ambitionary-demo.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="demo-image-container inline-block max-w-xs sm:max-w-sm"
+                    title="Click to view full size"
+                >
+                    <img
+                        src="/images/ambitionary-demo.jpg"
+                        alt="Ambitionary app prototype dashboard showing partner progress tracking with daily check-ins and weekly goals"
+                        width="1080"
+                        height="2340"
+                        loading="eager"
+                        decoding="async"
+                        class="rounded-xl"
+                        style="max-width: 100%; height: auto;"
+                    />
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider my-8 sm:my-12"></div>
+
+    <!-- Not a Feed Section -->
+    <section class="py-12 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="mb-4">Not Social Media. Not a Feed. <span class="text-accent-blue">Not Artificial Intelligence.</span></h2>
+            <p class="text-lg" style="color: var(--color-text-muted);">
+                Fitness apps turned into endless scrolling, comparison traps, and pressure to perform for strangers. Ambitionary is different—it's just you and your partner, in your own space—built for organic growth and mutual accomplishment.
+            </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-3 max-w-4xl mx-auto">
+            <div class="card card-shine text-center">
+                <div class="icon-box-red mx-auto mb-3">
+                    <span>🚫</span>
+                </div>
+                <h3 class="text-base font-semibold mb-2" style="color: var(--color-text-primary);">No Public Feeds</h3>
+                <p class="text-sm" style="color: var(--color-text-muted);">Your progress is private. No likes, no comments from strangers.</p>
+            </div>
+            <div class="card card-shine text-center">
+                <div class="icon-box-blue mx-auto mb-3">
+                    <span>🙅</span>
+                </div>
+                <h3 class="text-base font-semibold mb-2" style="color: var(--color-text-primary);">No Followers</h3>
+                <p class="text-sm" style="color: var(--color-text-muted);">You're not building an audience. You're building a habit.</p>
+            </div>
+            <div class="card card-shine text-center">
+                <div class="icon-box mx-auto mb-3">
+                    <span>🤝</span>
+                </div>
+                <h3 class="text-base font-semibold mb-2" style="color: var(--color-text-primary);">One Partner</h3>
+                <p class="text-sm" style="color: var(--color-text-muted);">Real accountability with someone who has skin in the game.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider my-8 sm:my-12"></div>
+
+    <!-- What You'll Get Section -->
+    <section class="py-12 sm:py-16">
+        <h2 class="text-center mb-4">What You'll <span class="text-accent-red">Get</span></h2>
+        <p class="text-center text-lg mb-12 max-w-2xl mx-auto" style="color: var(--color-text-muted);">
+            Everything you need to stay consistent—nothing you don't.
+        </p>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            {features.map(feature => (
+                <div class="card card-shine">
+                    <div class={`${feature.colorClass} mb-3`}>
+                        <span>{feature.icon}</span>
+                    </div>
+                    <h3 class="text-base font-semibold mb-2" style="color: var(--color-text-primary);">{feature.title}</h3>
+                    <p class="text-sm" style="color: var(--color-text-muted);">{feature.description}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <div class="section-divider my-8 sm:my-12"></div>
+
+    <!-- How It Works Section -->
+    <section class="py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center mb-10">How It <span class="text-accent-blue">Works</span></h2>
+
+            <div class="space-y-6">
+                <div class="card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background: rgba(6, 178, 249, 0.15); color: var(--color-accent-blue);">1</div>
+                        <div>
+                            <h3 class="text-base font-semibold mb-1" style="color: var(--color-text-primary);">Invite your partner</h3>
+                            <p class="text-sm" style="color: var(--color-text-muted);">Invite a friend, family member, or coworker who wants to get fit with you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background: rgba(6, 178, 249, 0.15); color: var(--color-accent-blue);">2</div>
+                        <div>
+                            <h3 class="text-base font-semibold mb-1" style="color: var(--color-text-primary);">Set shared goals</h3>
+                            <p class="text-sm" style="color: var(--color-text-muted);">Pick from templates or create custom weekly goals. Both need to complete them for it to count.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background: rgba(249, 75, 74, 0.15); color: var(--color-accent-red);">3</div>
+                        <div>
+                            <h3 class="text-base font-semibold mb-1" style="color: var(--color-text-primary);">Stay consistent together</h3>
+                            <p class="text-sm" style="color: var(--color-text-muted);">Daily check-ins, progress tracking, and partner encouragement keep you on track.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider my-8 sm:my-12"></div>
+
+    <!-- FAQ Section -->
+    <section class="py-12 sm:py-16">
+        <h2 class="text-center mb-10">Frequently Asked <span class="text-accent-red">Questions</span></h2>
+        <div class="max-w-2xl mx-auto space-y-4">
+            {faqs.map(faq => (
+                <details class="card group cursor-pointer">
+                    <summary class="font-semibold list-none flex justify-between items-center" style="color: var(--color-text-primary);">
+                        {faq.question}
+                        <span class="ml-2 transition-transform duration-200 group-open:rotate-45" style="color: var(--color-accent-blue);">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm" style="color: var(--color-text-muted);">{faq.answer}</p>
+                </details>
+            ))}
+        </div>
+    </section>
+
+    <div class="section-divider my-8 sm:my-12"></div>
+
+    <!-- Final CTA Section -->
+    <section class="py-12 sm:py-20 text-center">
+        <h2 class="mb-4">Ready to Stop Going It <span class="text-accent-blue">Alone</span>?</h2>
+        <p class="text-lg max-w-xl mx-auto mb-10" style="color: var(--color-text-muted);">
+            Join the waitlist. Invite your partner. Build lasting habits together.
+        </p>
+
+        <form
+            name="ambitionary_waitlist"
+            method="POST"
+            data-netlify="true"
+            action="/thank-you"
+            class="card max-w-md mx-auto"
+        >
+            <input type="hidden" name="form-name" value="ambitionary_waitlist" />
+            <input type="hidden" name="bot-field" />
+
+            <div class="mb-4">
+                <label for="email-bottom" class="sr-only">Email address</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email-bottom"
+                    required
+                    placeholder="Enter your email"
+                    class="form-input"
+                />
+            </div>
+
+            <div class="mb-5">
+                <label for="biggestBarrier-bottom" class="sr-only">What's your biggest barrier?</label>
+                <select name="biggestBarrier" id="biggestBarrier-bottom" class="form-select">
+                    <option value="">What's your biggest barrier? (optional)</option>
+                    {barrierOptions.map(option => (
+                        <option value={option}>{option}</option>
+                    ))}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-lg w-full">
+                Get Early Access
+            </button>
+
+            <p class="text-sm mt-4" style="color: var(--color-text-muted);">
+                No spam. Unsubscribe anytime.
+            </p>
+        </form>
+    </section>
 </Layout>
